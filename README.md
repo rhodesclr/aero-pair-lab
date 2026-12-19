@@ -3,7 +3,7 @@
 Correlation, ratio volatility and impermanent-loss stats for Coinbase tokenized stocks and crypto on Aero (Base), the Aerodrome + Velodrome merger that launched Oct 22, 2026. New Aero pools are shown by default; old Aerodrome pools can be included with a checkbox.
 
 - The site is plain static files (`index.html`, `app.js`, `styles.css`, `data.json`) served by GitHub Pages.
-- `.github/workflows/refresh.yml` runs `scripts/refresh.sh` every hour, then deploys the site to GitHub Pages. Once a day (00:xx UTC) it also commits `data.json`.
+- `.github/workflows/refresh.yml` runs `scripts/refresh.sh` every hour, then deploys the site to GitHub Pages. About once a day (when the saved copy is 20+ hours old) it also commits `data.json` and `hist.json`. Agents: see `AGENTS.md` and `HANDOFF.md`.
 - In the browser, pool price, TVL and volume refresh live from DEX Screener every 60s; the LP Simulator also reads pool price, active liquidity and the dynamic fee from the Base pool contract every 15s (`live.js`).
 - `scripts/hist.py` (run by `refresh.sh`) reads Aero's LP Sugar contract at each day's 00:00 UTC block and keeps `hist.json`: per-pool AERO emissions, staked and active liquidity, and reserves, from Oct 24, 2026 onward. Blocks are found from real block timestamps (Base moved from 2s to 0.2s blocks in Nov 2026). Each run refreshes today and backfills up to 6 missing days.
 - If a scheduled refresh fails, the deploy step is skipped so the last good data stays live, and the `alert` job opens an issue ("Hourly data refresh is failing") once the live data is 3+ hours old, then closes it when a refresh succeeds. The site also shows a banner when its data is more than 3 hours old.
